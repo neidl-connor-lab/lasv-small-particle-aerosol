@@ -755,6 +755,7 @@ elisas$Titer[elisas$Titer==0] <- 50
 
 # plot it and add statistical comparisons
 fig6$A <- elisas %>%
+          filter(Immunoglobulin=="IgG") %>%
           ggplot(aes(Antigen, Titer)) +
           geom_boxplot(aes(group=interaction(Antigen, Outcome)), 
                        fill="lightgrey", col="black",
@@ -766,12 +767,11 @@ fig6$A <- elisas %>%
           scale_size_manual(NULL, values=c("1-C"=1), na.value=0.5) +
           ggpubr::stat_pwc(aes(group=Outcome), label="p.signif") +
           scale_y_continuous("Endpoint titer",
-                             breaks=c(50, 200, 1000, 10000),
-                             labels=c("<LOD", 200, 1000, "10,000"),
-                             trans="log10",
+                             breaks=c(50, 200, 800, 3200, 12800),
+                             labels=c("<LOD", 200, 800, 3200, 12800),
+                             trans="log2",
                              expand = expansion(mult = c(0.05, 0.1))) +
-          facet_wrap(~Immunoglobulin) +
-          labs(x="LASV antigen", title="ELISAs") +
+          labs(x="LASV antigen", title="IgG ELISA") +
           guides(fill="none", size="none", 
                  col=guide_legend(override.aes=list(size=3)))
   
@@ -885,7 +885,7 @@ ggsave("analysis/figure3.pdf", units="in", width=6.5, height=8)
 rm(x, y, fig3)
 
 # figure 6
-cowplot::plot_grid(plotlist=fig6, nrow=1, rel_widths=c(4, 2.5), labels="AUTO")
+cowplot::plot_grid(plotlist=fig6, nrow=1, rel_widths=c(3, 2), labels="AUTO")
 ggsave("analysis/figure6.pdf", units="in", width=6.5, height=2.5)
 rm(fig6)
 
